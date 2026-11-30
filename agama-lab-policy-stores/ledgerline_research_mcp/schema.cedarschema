@@ -1,5 +1,11 @@
 namespace Jans {
+  type ToolArguments = {
+    account_id?: String,
+    sector?: String
+  };
+
   type Context = {
+    arguments?: ToolArguments,
     current_time?: Long,
     device_health?: Set<String>,
     fraud_indicators?: Set<String>,
@@ -31,6 +37,7 @@ namespace Jans {
 
   entity Access_token = {
     aud?: Set<String>,
+    email?: String,
     exp?: Long,
     iat?: Long,
     iss?: TrustedIssuer,
@@ -114,6 +121,24 @@ namespace Jans {
     token_type?: String,
     validated_at?: Long
   } tags Set<String>;
+
+  action "account_info" appliesTo {
+    principal: [User, Workload],
+    resource: [Application],
+    context: Context
+  };
+
+  action "research_note" appliesTo {
+    principal: [User, Workload],
+    resource: [Application],
+    context: Context
+  };
+
+  action "sector_outlook" appliesTo {
+    principal: [User, Workload],
+    resource: [Application],
+    context: Context
+  };
 
   action "Compare" appliesTo {
     principal: [User, Workload],
