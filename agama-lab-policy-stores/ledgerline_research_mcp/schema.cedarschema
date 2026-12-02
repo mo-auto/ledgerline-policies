@@ -1,6 +1,5 @@
 namespace Jans {
   type ToolArguments = {
-    account_id?: String,
     sector?: String
   };
 
